@@ -1,4 +1,4 @@
-# Digital Wallet & Settlement Simulator
+# Wallet Simulator
 Customer, Merchant and Admin portals. React (Vite), FastAPI, PostgreSQL, REST, JWT. All money movement is simulated.
 
 ## Run
@@ -28,5 +28,13 @@ Without Docker (needs PostgreSQL with a `wallet` database):
 - Payable means posted but not yet settled. One batch is created per merchant.
 - Portals poll every 5 seconds.
 
-## Deploy (Render or Railway)
-Push to GitHub, create a PostgreSQL instance, deploy the repo as a Docker web service, set both variables.
+## Deploy (Railway)
+- Push the project to GitHub – Upload the complete repository, including the frontend, backend, and root-level Dockerfile.
+- Create a Railway project – Connect your GitHub account and select the wallet-simulator repository.
+- Add PostgreSQL – In your Railway project, create a PostgreSQL database instance.
+- Deploy the application – Deploy the repository as a Docker-based web service using the root-level Dockerfile.
+- Configure environment variables – Set the following variables in the application service:
+- DATABASE_URL – Reference the PostgreSQL service's connection URL using Railway's variable reference: ${{Postgres.DATABASE_URL}}
+- SECRET_KEY – Set a secure, randomly generated secret key.
+- Configure public networking – Generate a public domain for the application and ensure the target port matches the port on which Uvicorn is listening.
+- Verify deployment – Open the generated Railway URL to access the Wallet Simulator and append /docs to access the FastAPI Swagger documentation.
